@@ -17,11 +17,14 @@ for i in range(l):
 
 """
 #print(f"to do, the user id is {data["userId"]}, and the title is {data["title"]}")
-data={
-    "title":"this is my post 1",
-    "att2":123
-}
-postres=requests.post("https://jsonplaceholder.typicode.com/posts",json=data,timeout=5)
 
-print(postres.status_code)
-print(postres.json)
+data={
+    "id":1,
+    "title":"i changed the title",
+    "userId":100,
+    "body":"enduku niku"
+}
+
+putres=requests.put("https://jsonplaceholder.typicode.com/posts/1",json=data,timeout=5)
+print(f"the code is {putres.status_code}")
+print(putres.json())
