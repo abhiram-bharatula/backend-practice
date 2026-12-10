@@ -19,12 +19,25 @@ for i in range(l):
 #print(f"to do, the user id is {data["userId"]}, and the title is {data["title"]}")
 
 data={
-    "id":1,
-    "title":"i changed the title",
-    "userId":100,
-    "body":"enduku niku"
+    
+    "title":"patching practice"
+    
 }
 
-putres=requests.put("https://jsonplaceholder.typicode.com/posts/1",json=data,timeout=5)
-print(f"the code is {putres.status_code}")
-print(putres.json())
+patchres=requests.patch("https://jsonplaceholder.typicode.com/posts/1",json=data,timeout=5)
+print(patchres.status_code)
+print(patchres.json())
+
+data={
+    "body":"antha sodhi odhu"
+}
+patchres=requests.patch("https://jsonplaceholder.typicode.com/posts/1",json=data,timeout=5)
+print(patchres.status_code)
+print(patchres.json())
+
+data={
+    "title":"idhi kuda sodhi ekkuve"
+}
+patchres=requests.patch("https://jsonplaceholder.typicode.com/posts/1",json=data,timeout=5)
+print(patchres.status_code)
+print(patchres.json())
